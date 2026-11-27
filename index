@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#292621">
+<title>FABLE — твоя библиотека идей</title>
+<style>
+:root{--bg:#f3eee5;--paper:#fffaf1;--ink:#332d27;--muted:#81766a;--accent:#8b5360;--line:#e3d9ca;--shadow:0 12px 35px #382b1b12;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.top{background:#292621;color:#f5ead8;padding:18px max(18px,calc((100vw - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #0002}
+.logo{font-family:Georgia,serif;font-size:29px;letter-spacing:.04em}.logo small{display:block;font:10px system-ui;letter-spacing:.2em;color:#cbb99d;margin-top:1px}
+.topright{display:flex;align-items:center;gap:10px;font-size:12px;color:#d5c7b1}
+.sync-pill{background:#3a352e;border:1px solid #524b41;color:#f5ead8;border-radius:999px;padding:7px 13px;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.sync-pill:hover{background:#474138}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:#8e857a}
+.sync-dot.ok{background:#7db388}.sync-dot.busy{background:#e2b458}.sync-dot.err{background:#d96b66}
+.wrap{max-width:1120px;margin:auto;padding:22px 18px 70px}
+.nav{display:flex;gap:8px;overflow:auto;padding-bottom:4px;margin-bottom:22px}.nav button{white-space:nowrap;border:1px solid var(--line);background:#fff9ef;color:#5f554b;border-radius:999px;padding:10px 15px;font-size:13px}.nav button.active{background:var(--accent);border-color:var(--accent);color:white}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--muted);font-weight:700}.head h1{font:30px Georgia,serif;margin:5px 0 0}.sub{color:var(--muted);font-size:13px;margin-top:6px}
+.btn{border:0;border-radius:12px;padding:11px 15px;background:var(--accent);color:white;font-weight:650;font-size:13px;box-shadow:0 4px 12px #8b536025}.btn.secondary{background:#e9dfd1;color:#51463b;box-shadow:none}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);box-shadow:none}.btn.danger{background:#a95854}.btn.green{background:#64816b}.btn:disabled{opacity:.4;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.note{position:relative;border-radius:5px 15px 15px 5px;padding:18px 17px 16px;background:var(--card,#e9dcc5);color:#43372d;box-shadow:var(--shadow);min-height:190px;overflow:hidden;border-left:7px solid #00000018;transition:transform .22s,box-shadow .22s;cursor:pointer}.note:hover{transform:translateY(-3px);box-shadow:0 16px 30px #382b1b20}.note:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:#fff8}.note h3{font:22px Georgia,serif;margin:9px 0 8px;overflow-wrap:anywhere}.note p{font:13px/1.55 Georgia,serif;margin:0 0 13px;white-space:pre-wrap;overflow-wrap:anywhere}.note img{width:100%;max-height:155px;object-fit:cover;border-radius:7px;margin:8px 0}.note-meta{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#6e5a48}.stars{color:#a47b38;letter-spacing:2px;font-size:14px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chip{border-radius:999px;padding:5px 9px;font-size:10px;background:#ffffff80;color:#594d42}.empty{padding:45px 20px;text-align:center;border:1px dashed #cfc2b0;border-radius:18px;color:var(--muted)}.empty b{display:block;font:23px Georgia,serif;color:var(--ink);margin-bottom:7px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 17px}.filters select,.filters input{max-width:240px}
+input,textarea,select{width:100%;border:1px solid #ded3c4;background:#fffdf8;border-radius:10px;padding:11px 12px;color:var(--ink);outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8b536018}textarea{min-height:125px;resize:vertical}
+label{display:block;font-size:12px;color:#71665a;font-weight:650;margin:13px 0 6px}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.modal{position:fixed;inset:0;background:#211d19a8;z-index:20;display:none;align-items:center;justify-content:center;padding:15px}.modal.open{display:flex}.dialog{background:var(--paper);border-radius:20px;padding:22px;width:min(620px,100%);max-height:92vh;overflow:auto;box-shadow:0 25px 80px #0004}.dialog h2{font:27px Georgia,serif;margin:0 0 4px}.close{float:right;border:0;background:#eee5d9;border-radius:50%;width:34px;height:34px;font-size:18px}
+.colorline{display:flex;gap:9px;flex-wrap:wrap}.swatch{width:30px;height:30px;border-radius:50%;border:2px solid #ffffff;box-shadow:0 0 0 1px #cfc3b3;cursor:pointer}.swatch.selected{box-shadow:0 0 0 3px var(--accent)}
+.sort-area{max-width:540px;margin:0 auto}.sort-card{min-height:360px;touch-action:pan-y;user-select:none;cursor:grab;transition:transform .2s;box-shadow:0 20px 50px #382b1b20}.sort-card h2{font:32px Georgia,serif;margin:17px 0 12px}.sort-card p{font:16px/1.7 Georgia,serif;white-space:pre-wrap}.sort-card img{width:100%;max-height:220px;object-fit:cover;border-radius:9px;margin-top:12px}.sort-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}.sort-actions button{padding:14px 5px;border-radius:13px;border:0;font-size:12px;font-weight:700}.sort-actions .left{background:#f1deda;color:#984f4b}.sort-actions .down{background:#e4e8ef;color:#526a88}.sort-actions .right{background:#dce9dc;color:#4e7657}.hint{text-align:center;color:var(--muted);font-size:12px;margin:10px 0}
+.settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.tagrow{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);gap:10px}.tagdot{width:13px;height:13px;border-radius:50%;display:inline-block;margin-right:8px;vertical-align:middle}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#292621;color:white;padding:11px 16px;border-radius:99px;font-size:13px;z-index:40;box-shadow:var(--shadow);display:none}
+footer{text-align:center;color:#9a8e80;font-size:11px;margin-top:35px}
+@media(max-width:600px){.top{padding:14px 17px}.tagline{display:none}.wrap{padding:18px 13px 50px}.head{align-items:start;flex-direction:column}.head h1{font-size:27px}.grid{grid-template-columns:1fr 1fr;gap:10px}.note{padding:14px 12px;min-height:175px}.note h3{font-size:19px}.note p{font-size:12px}.sort-card{min-height:330px}.sort-card h2{font-size:27px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">fable.<small>PERSONAL WRITER'S LIBRARY</small></div>
+  <div class="topright">
+    <span class="tagline">Твои мысли заслуживают места в истории</span>
+    <button class="sync-pill" id="syncBtn" onclick="syncNow(true)" title="Синхронизировать с облаком">
+      <span class="sync-dot" id="syncDot"></span>
+      <span id="syncText">Локально</span>
+    </button>
+  </div>
+</header>
+<main class="wrap">
+<nav class="nav" id="nav">
+<button data-page="inbox" class="active">✎ Черновики</button><button data-page="sort">↔ Разобрать</button><button data-page="library">▤ Библиотека</button><button data-page="trash">⌫ Корзина</button><button data-page="settings">⚙ Оформление</button>
+</nav>
+<section id="app"></section>
+<footer>FABLE · маленькая библиотека больших историй</footer>
+</main>
+<div class="modal" id="modal"><div class="dialog" id="dialog"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const DEFAULT_TAGS=[{name:"Мир",color:"#d8c4a9"},{name:"Персонажи",color:"#c9d9c8"},{name:"Сюжет",color:"#cbd7e7"},{name:"Диалоги",color:"#dfcfe0"},{name:"Идеи",color:"#ead4c9"},{name:"Атмосфера",color:"#d9d3bd"}];
+const PALETTE=["#e9dcc5","#dce5d9","#e7dce8","#dce4ef","#f0d8d2","#e7e0c9","#d7d0c4","#ead6b8","#d4dfdf","#e6cfd0"];
+const GIST_FILE="fable-data.json";
+
+let state=load(),page="inbox",filter="Все",sortIndex=0,editing=null,selectedColor="#e9dcc5",selectedTagColor="#d8c4a9",touchStart=null;
+let syncTimer=null,isSyncing=false;
+
+function load(){
+  try{
+    let s=JSON.parse(localStorage.getItem("fable-v1"));
+    if(s)return {...s,tags:s.tags||DEFAULT_TAGS,notes:s.notes||[],deletedIds:s.deletedIds||{}};
+  }catch(e){}
+  return {notes:[],deletedIds:{},tags:DEFAULT_TAGS,accent:"#8b5360",reminder:true,lastReminder:Date.now(),sound:false,updated:0};
+}
+
+function getSyncCfg(){
+  try{return JSON.parse(localStorage.getItem("fable-sync-cfg"))||{gistId:"",token:""}}catch(e){return {gistId:"",token:""}}
+}
+function setSyncCfg(cfg){
+  localStorage.setItem("fable-sync-cfg",JSON.stringify(cfg));
+  updateSyncUI();
+}
+
+function save(skipSync=false){
+  state.updated=Date.now();
+  localStorage.setItem("fable-v1",JSON.stringify(state));
+  if(!skipSync)scheduleSync();
+}
+
+function scheduleSync(){
+  let cfg=getSyncCfg();
+  if(!cfg.gistId||!cfg.token)return;
+  updateSyncUI("busy","Сохранение...");
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(()=>syncNow(false),1800);
+}
+
+function updateSyncUI(status,text){
+  let cfg=getSyncCfg();
+  let dot=document.getElementById("syncDot");
+  let label=document.getElementById("syncText");
+  if(!dot||!label)return;
+  if(!cfg.gistId||!cfg.token){
+    dot.className="sync-dot";
+    label.textContent="Офлайн";
+    return;
+  }
+  dot.className="sync-dot "+(status||"ok");
+  label.textContent=text||"Синхронизировано";
+}
+
+function mergeStates(local,remote){
+  if(!remote||!Array.isArray(remote.notes))return local;
+  const deleted={...(remote.deletedIds||{}),...(local.deletedIds||{})};
+  const map=new Map();
+
+  for(const n of remote.notes){
+    if(!deleted[n.id])map.set(n.id,{...n,updated:n.updated||0});
+  }
+  for(const n of local.notes){
+    if(deleted[n.id])continue;
+    const prev=map.get(n.id);
+    if(!prev||(n.updated||0)>=(prev.updated||0)){
+      map.set(n.id,{...n,updated:n.updated||0});
+    }
+  }
+
+  // Объединяем теги без дубликатов
+  const tagMap=new Map();
+  (remote.tags||[]).forEach(t=>tagMap.set(t.name,t));
+  (local.tags||[]).forEach(t=>tagMap.set(t.name,t));
+
+  const useRemoteSettings=(remote.updated||0)>(local.updated||0);
+  return {
+    notes:Array.from(map.values()),
+    deletedIds:deleted,
+    tags:Array.from(tagMap.values()).length?Array.from(tagMap.values()):DEFAULT_TAGS,
+    accent:useRemoteSettings?(remote.accent||local.accent):(local.accent||remote.accent),
+    reminder:useRemoteSettings?remote.reminder:local.reminder,
+    lastReminder:Math.max(local.lastReminder||0,remote.lastReminder||0),
+    sound:useRemoteSettings?remote.sound:local.sound,
+    updated:Math.max(local.updated||0,remote.updated||0,Date.now())
+  };
+}
+
+async function syncNow(manual=false){
+  let cfg=getSyncCfg();
+  if(!cfg.gistId||!cfg.token){
+    if(manual){page="settings";render();toast("Укажи Gist ID и токен в настройках")}
+    return;
+  }
+  if(isSyncing)return;
+  isSyncing=true;
+  updateSyncUI("busy","Синхронизация...");
+  try{
+    const headers={
+      "Accept":"application/vnd.github+json",
+      "Authorization":"Bearer "+cfg.token.trim(),
+      "X-GitHub-Api-Version":"2022-11-28"
+    };
+    const res=await fetch(`https://api.github.com/gists/${cfg.gistId.trim()}?t=${Date.now()}`,{headers});
+    if(!res.ok)throw new Error("Ошибка чтения Gist: "+res.status);
+    const gist=await res.json();
+    const fileObj=gist.files?.[GIST_FILE]||Object.values(gist.files||{})[0];
+    let remote={};
+    if(fileObj&&fileObj.content){
+      try{remote=JSON.parse(fileObj.content)}catch(e){remote={}}
+    }
+
+    const merged=mergeStates(state,remote);
+    state=merged;
+    localStorage.setItem("fable-v1",JSON.stringify(state));
+
+    const patchRes=await fetch(`https://api.github.com/gists/${cfg.gistId.trim()}`,{
+      method:"PATCH",
+      headers:{...headers,"Content-Type":"application/json"},
+      body:JSON.stringify({
+        files:{[fileObj?.filename||GIST_FILE]:{content:JSON.stringify(merged)}}
+      })
+    });
+    if(!patchRes.ok)throw new Error("Ошибка записи Gist: "+patchRes.status);
+
+    render();
+    updateSyncUI("ok","Синхронизировано");
+    if(manual)toast("Синхронизация завершена");
+  }catch(err){
+    console.error(err);
+    updateSyncUI("err","Ошибка sync");
+    if(manual)toast("Ошибка синхронизации. Проверь ID и токен.");
+  }finally{
+    isSyncing=false;
+  }
+}
+
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2400)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function stars(n){return `<span class="stars">${"★".repeat(n)}${"☆".repeat(3-n)}</span>`}
+function tagOptions(chosen=""){return state.tags.map(t=>`<option ${t.name===chosen?"selected":""} value="${esc(t.name)}">${esc(t.name)}</option>`).join("")}
+function noteCard(n){return `<article class="note" style="--card:${n.color||"#e9dcc5"}" onclick="editNote('${n.id}')"><div class="note-meta"><span>${esc(n.tag||"Без тега")}</span>${stars(n.stars||0)}</div><h3>${esc(n.title||"Без названия")}</h3><p>${esc(n.body||"")}</p>${n.image?`<img src="${n.image}" alt="">`:""}<div class="chips">${(n.tags||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div></article>`}
+function heading(kicker,title,sub,button=""){return `<div class="head"><div><div class="eyebrow">${kicker}</div><h1>${title}</h1><div class="sub">${sub}</div></div>${button}</div>`}
+
+function render(){
+ document.documentElement.style.setProperty("--accent",state.accent||"#8b5360");
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ const root=document.getElementById("app");
+ if(page==="inbox"){
+ let items=state.notes.filter(n=>n.status==="inbox");
+ root.innerHTML=heading("БЫСТРАЯ ЗАПИСЬ","Черновики",`${items.length} мыслей ждут своего места. Записывай сейчас — сортируй потом.`,`<button class="btn" onclick="editNote()">＋ Новая заметка</button>`)+
+ (items.length?`<div class="grid">${items.map(noteCard).join("")}</div>`:`<div class="empty"><b>Пока здесь тихо</b>Добавь первую мысль — даже если она ещё совсем сырая.<br><br><button class="btn" onclick="editNote()">＋ Записать мысль</button></div>`);
+ }else if(page==="sort"){renderSort(root)}
+ else if(page==="library"){
+ let tags=["Все",...state.tags.map(t=>t.name)];let items=state.notes.filter(n=>n.status==="library"&&(filter==="Все"||n.tag===filter)).sort((a,b)=>(b.stars||0)-(a.stars||0));
+ root.innerHTML=heading("РАЗЛОЖЕНО ПО ПОЛКАМ","Моя библиотека",`${state.notes.filter(n=>n.status==="library").length} сохранённых заметок`)+
+ `<div class="filters"><select onchange="filter=this.value;render()">${tags.map(t=>`<option ${filter===t?"selected":""}>${esc(t)}</option>`).join("")}</select><input placeholder="Поиск по библиотеке…" oninput="searchLibrary(this.value)" id="search"></div><div class="grid" id="libraryGrid">${items.map(noteCard).join("")||`<div class="empty"><b>Полки пока пусты</b>Отправь заметку вправо в режиме сортировки.</div>`}</div>`;
+ }else if(page==="trash"){
+ let items=state.notes.filter(n=>n.status==="trash");
+ root.innerHTML=heading("УДАЛЁННЫЕ МЫСЛИ","Корзина",`${items.length} заметок`)+ (items.length?`<div class="grid">${items.map(n=>`<article class="note" style="--card:#e6ded3"><div class="note-meta"><span>Корзина</span>${stars(n.stars||0)}</div><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p><div class="row"><button class="btn green" onclick="restoreNote('${n.id}')">Восстановить</button><button class="btn danger" onclick="deleteForever('${n.id}')">Удалить навсегда</button></div></article>`).join("")}</div>`:`<div class="empty"><b>Корзина пуста</b>Здесь будут заметки, отправленные влево.</div>`);
+ }else renderSettings(root);
+}
+
+function renderSort(root){
+ let queue=state.notes.filter(n=>n.status==="inbox");
+ if(!queue.length){root.innerHTML=heading("ВРЕМЯ РАЗОБРАТЬ МЫСЛИ","Разложить по полкам","Новые заметки появятся здесь после записи.")+`<div class="empty"><b>Все заметки разобраны!</b>Можно спокойно возвращаться к своей книге.</div>`;return}
+ sortIndex=Math.min(sortIndex,queue.length-1);let n=queue[sortIndex];
+ root.innerHTML=heading("ТВОЯ МАЛЕНЬКАЯ РЕДАКЦИЯ","Разобрать заметку",`Осталось в очереди: ${queue.length}`)+
+ `<div class="sort-area"><article class="note sort-card" id="swipeCard" style="--card:${n.color||"#e9dcc5"}"><div class="note-meta"><span>${esc(n.tag||"Без тега")}</span>${stars(n.stars||0)}</div><h2>${esc(n.title||"Без названия")}</h2><p>${esc(n.body||"")}</p>${n.image?`<img src="${n.image}" alt="">`:""}<div class="chips">${(n.tags||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div></article><div class="hint">Можно нажать кнопку или свайпнуть карточку</div><div class="sort-actions"><button class="left" onclick="moveNote('${n.id}','trash')">← В КОРЗИНУ</button><button class="down" onclick="deferNote('${n.id}')">↓ ПОЗЖЕ</button><button class="right" onclick="choosePlace('${n.id}')">В БИБЛИОТЕКУ →</button></div></div>`;
+ let card=document.getElementById("swipeCard");
+ card.addEventListener("touchstart",e=>touchStart={x:e.touches[0].clientX,y:e.touches[0].clientY},{passive:true});
+ card.addEventListener("touchend",e=>{if(!touchStart)return;let dx=e.changedTouches[0].clientX-touchStart.x,dy=e.changedTouches[0].clientY-touchStart.y;touchStart=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy))dx>0?choosePlace(n.id):moveNote(n.id,"trash");else if(dy>75)deferNote(n.id)},{passive:true});
+}
+
+function choosePlace(id){let n=state.notes.find(x=>x.id===id);openModal(`<button class="close" onclick="closeModal()">×</button><h2>Найти место в библиотеке</h2><p class="sub">Выбери основную категорию для этой заметки.</p><label>Книжная полка</label><select id="placeSelect">${tagOptions(n.tag)}</select><div class="form-actions"><button class="btn secondary" onclick="closeModal()">Отмена</button><button class="btn green" onclick="moveNote('${id}','library',document.getElementById('placeSelect').value)">Поместить в библиотеку</button></div>`)}
+function moveNote(id,status,tag){let n=state.notes.find(x=>x.id===id);if(!n)return;n.status=status;if(tag)n.tag=tag;n.updated=Date.now();save();closeModal();render();toast(status==="library"?"Заметка заняла своё место":"Заметка отправлена в корзину");}
+function deferNote(id){let n=state.notes.find(x=>x.id===id);if(!n)return;let q=state.notes.filter(x=>x.status==="inbox");let idx=q.findIndex(x=>x.id===id);let after=q[idx+1];if(after){let real=state.notes.indexOf(after);state.notes.splice(real+1,0,n);state.notes.splice(state.notes.indexOf(n),1)}else{state.notes.splice(state.notes.indexOf(n),1);state.notes.push(n)}n.updated=Date.now();save();render();toast("Вернёмся к этой заметке позже")}
+function restoreNote(id){let n=state.notes.find(x=>x.id===id);if(n){n.status="inbox";n.updated=Date.now();}save();render()}
+function deleteForever(id){if(confirm("Удалить заметку навсегда?")){state.notes=state.notes.filter(n=>n.id!==id);state.deletedIds=state.deletedIds||{};state.deletedIds[id]=Date.now();save();render()}}
+
+function editNote(id){editing=id||null;let n=id?state.notes.find(x=>x.id===id):{title:"",body:"",tag:state.tags[0]?.name||"",tags:[],stars:0,color:PALETTE[0],image:""};
+ selectedColor=n.color||PALETTE[0];
+ openModal(`<button class="close" onclick="closeModal()">×</button><h2>${id?"Редактировать заметку":"Новая заметка"}</h2><p class="sub">Сохрани мысль сейчас, подробности можно добавить позже.</p>
+ <label>Заголовок</label><input id="ntitle" maxlength="120" placeholder="Например, город без теней" value="${esc(n.title)}">
+ <label>Текст заметки</label><textarea id="nbody" placeholder="Запиши всё, что не хочешь забыть…">${esc(n.body)}</textarea>
+ <div class="row"><div><label>Основной тег</label><select id="ntag">${tagOptions(n.tag)}</select></div><div><label>Важность</label><select id="nstars">${[0,1,2,3].map(x=>`<option value="${x}" ${x===(n.stars||0)?"selected":""}>${x? "★".repeat(x):"Без звёзд"}</option>`).join("")}</select></div></div>
+ <label>Дополнительные теги</label><input id="ntags" placeholder="Через запятую" value="${esc((n.tags||[]).join(", "))}">
+ <label>Цвет карточки</label><div class="colorline">${PALETTE.map(c=>`<button class="swatch ${selectedColor===c?"selected":""}" style="background:${c}" onclick="pickColor('${c}',this)" type="button"></button>`).join("")}</div>
+ <label>Изображение внутри заметки</label><input id="nimage" type="file" accept="image/*"><div id="imagePreview">${n.image?`<img src="${n.image}" style="max-width:100%;max-height:130px;border-radius:8px;margin-top:8px">`:""}</div>
+ <div class="form-actions">${id?`<button class="btn danger" onclick="moveNote('${id}','trash')">В корзину</button>`:""}<button class="btn secondary" onclick="closeModal()">Отмена</button><button class="btn" onclick="saveNote('${id||""}')">Сохранить</button></div>`);
+}
+function pickColor(c,el){selectedColor=c;document.querySelectorAll(".swatch").forEach(x=>x.classList.remove("selected"));el.classList.add("selected")}
+
+function compressImage(file,cb){
+  let r=new FileReader();
+  r.onload=()=>{
+    let img=new Image();
+    img.onload=()=>{
+      let max=900,w=img.width,h=img.height;
+      if(w>max||h>max){if(w>h){h=Math.round(h*max/w);w=max}else{w=Math.round(w*max/h);h=max}}
+      let c=document.createElement("canvas");c.width=w;c.height=h;
+      c.getContext("2d").drawImage(img,0,0,w,h);
+      cb(c.toDataURL("image/jpeg",0.78));
+    };
+    img.src=r.result;
+  };
+  r.readAsDataURL(file);
+}
+
+function saveNote(id){
+  let old=id?state.notes.find(x=>x.id===id):null;
+  let file=document.getElementById("nimage").files[0];
+  let finish=image=>{
+    let n={id:id||uid(),title:document.getElementById("ntitle").value.trim()||"Новая мысль",body:document.getElementById("nbody").value,tag:document.getElementById("ntag").value,stars:+document.getElementById("nstars").value,tags:document.getElementById("ntags").value.split(",").map(x=>x.trim()).filter(Boolean),color:selectedColor,image:image??old?.image??"",status:old?.status||"inbox",updated:Date.now()};
+    if(old)Object.assign(old,n);else state.notes.unshift(n);
+    save();closeModal();page=old?.status==="library"?"library":"inbox";render();toast("Заметка сохранена");
+  };
+  if(file)compressImage(file,finish);else finish(undefined);
+}
+
+function renderSettings(root){
+ let cfg=getSyncCfg();
+ root.innerHTML=heading("ТВОЯ АТМОСФЕРА","Оформление и настройки","Настрой библиотеку под себя.")+`<div class="settings-grid">
+ <div class="panel" style="grid-column:1/-1">
+   <h3 style="font:22px Georgia;margin:0 0 8px">Облачная синхронизация (GitHub Gist)</h3>
+   <p class="sub">Введи ID приватного Gist и токен на каждом устройстве. Данные будут объединяться автоматически без потери заметок.</p>
+   <div class="row" style="flex-wrap:wrap">
+     <div><label>Gist ID</label><input id="cfgGistId" placeholder="Например: a1b2c3d4e5f6..." value="${esc(cfg.gistId)}"></div>
+     <div><label>GitHub Token (права: Gists Read & Write)</label><input id="cfgToken" type="password" placeholder="github_pat_..." value="${esc(cfg.token)}"></div>
+   </div>
+   <div class="form-actions" style="justify-content:flex-start">
+     <button class="btn" onclick="saveSyncSettings()">Сохранить и синхронизировать</button>
+     <button class="btn secondary" onclick="clearSyncSettings()">Отключить</button>
+   </div>
+ </div>
+ <div class="panel"><h3 style="font:22px Georgia;margin:0 0 8px">Цвет приложения</h3><p class="sub">Акцент интерфейса и кнопок.</p><div class="colorline">${["#8b5360","#70836d","#657d9a","#a17d52","#826c92","#34332f","#b27669"].map(c=>`<button class="swatch ${(state.accent||"#8b5360")===c?"selected":""}" style="background:${c}" onclick="state.accent='${c}';save();render()"></button>`).join("")}</div></div>
+ <div class="panel"><h3 style="font:22px Georgia;margin:0 0 8px">Напоминания</h3><p class="sub">Раз в три дня, если есть неразобранные заметки.</p><label><input type="checkbox" style="width:auto" ${state.reminder?"checked":""} onchange="state.reminder=this.checked;save();checkReminder()"> Включить напоминания</label><button class="btn secondary" style="margin-top:10px" onclick="enableNotifications()">Разрешить уведомления</button><p class="sub">Уведомления браузера работают, пока приложение открыто.</p></div>
+ <div class="panel"><h3 style="font:22px Georgia;margin:0 0 8px">Теги и книжные полки</h3><div>${state.tags.map((t,i)=>`<div class="tagrow"><span><i class="tagdot" style="background:${t.color}"></i>${esc(t.name)}</span><button class="btn ghost" onclick="editTag(${i})">Изменить</button></div>`).join("")}</div><button class="btn" style="margin-top:13px" onclick="editTag()">＋ Добавить тег</button></div>
+ <div class="panel"><h3 style="font:22px Georgia;margin:0 0 8px">Резервная копия</h3><p class="sub">Сохрани все заметки и настройки в файл JSON или восстанови их позже.</p><button class="btn secondary" onclick="exportData()">Экспортировать данные</button><label>Импортировать копию<input type="file" accept=".json,application/json" onchange="importData(this.files[0])"></label></div>
+ </div>`;
+}
+
+function saveSyncSettings(){
+  let gistId=document.getElementById("cfgGistId").value.trim();
+  let token=document.getElementById("cfgToken").value.trim();
+  if(!gistId||!token)return toast("Заполни оба поля");
+  setSyncCfg({gistId,token});
+  syncNow(true);
+}
+function clearSyncSettings(){
+  setSyncCfg({gistId:"",token:""});
+  render();
+  toast("Синхронизация отключена");
+}
+
+function editTag(i){let t=i===undefined?{name:"",color:PALETTE[0]}:state.tags[i];openModal(`<button class="close" onclick="closeModal()">×</button><h2>${i===undefined?"Новый тег":"Изменить тег"}</h2><label>Название</label><input id="tagName" value="${esc(t.name)}" placeholder="Например, Магия"><label>Цвет</label><div class="colorline">${PALETTE.map(c=>`<button class="swatch ${t.color===c?"selected":""}" style="background:${c}" onclick="selectedTagColor='${c}';document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('selected'));this.classList.add('selected')"></button>`).join("")}</div><div class="form-actions"><button class="btn secondary" onclick="closeModal()">Отмена</button><button class="btn" onclick="saveTag(${i===undefined?-1:i})">Сохранить</button></div>`);selectedTagColor=t.color}
+function saveTag(i){let name=document.getElementById("tagName").value.trim();if(!name)return toast("Введи название тега");if(state.tags.some((t,j)=>t.name.toLowerCase()===name.toLowerCase()&&j!==i))return toast("Такой тег уже существует");if(i<0)state.tags.push({name,color:selectedTagColor});else{let old=state.tags[i].name;state.tags[i]={name,color:selectedTagColor};state.notes.forEach(n=>{if(n.tag===old)n.tag=name;if(n.tags)n.tags=n.tags.map(x=>x===old?name:x)})}save();closeModal();render()}
+function searchLibrary(q){let grid=document.getElementById("libraryGrid");if(!grid)return;let items=state.notes.filter(n=>n.status==="library"&&(filter==="Все"||n.tag===filter)&&(`${n.title} ${n.body} ${n.tags?.join(" ")}`.toLowerCase().includes(q.toLowerCase()))).sort((a,b)=>(b.stars||0)-(a.stars||0));grid.innerHTML=items.map(noteCard).join("")||`<div class="empty">Ничего не найдено.</div>`}
+function openModal(content){document.getElementById("dialog").innerHTML=content;document.getElementById("modal").classList.add("open")}
+function closeModal(){document.getElementById("modal").classList.remove("open")}
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+document.getElementById("nav").addEventListener("click",e=>{let b=e.target.closest("button[data-page]");if(!b)return;page=b.dataset.page;render()});
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="fable-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function importData(file){if(!file)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.notes)||!Array.isArray(x.tags))throw 0;state=mergeStates(state,x);save();render();toast("Копия восстановлена")}catch(e){alert("Не удалось прочитать файл резервной копии.")}};r.readAsText(file)}
+function enableNotifications(){if(!("Notification"in window)){alert("Этот браузер не поддерживает уведомления.");return}Notification.requestPermission().then(p=>toast(p==="granted"?"Уведомления разрешены":"Разрешение не получено"))}
+function checkReminder(){if(!state.reminder)return;let pending=state.notes.some(n=>n.status==="inbox");let now=Date.now();if(pending&&now-(state.lastReminder||0)>=3*24*60*60*1000){if("Notification"in window&&Notification.permission==="granted")new Notification("FABLE — твоя библиотека скучает",{body:"Пора разложить новые мысли по полочкам."});else toast("FABLE: пора разобрать накопившиеся заметки");state.lastReminder=now;save()}}
+
+// Автосинхронизация при возвращении на вкладку (на телефоне или ПК)
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncNow(false)});
+setInterval(checkReminder,60000);
+render();
+updateSyncUI();
+syncNow(false);
+checkReminder();
+</script>
+</body>
+</html>
